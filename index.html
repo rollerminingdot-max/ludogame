@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+  <meta charset="UTF-8">
+  <title>🎲 Ludo Game</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <!-- Monetag SDK -->
+  <script src='//libtl.com/sdk.js'
+          data-zone='10400359'
+          data-sdk='show_10400359'></script>
+
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: linear-gradient(135deg, #ffcc70, #ff8c42);
+      text-align: center;
+      color: #333;
+    }
+
+    .container {
+      padding: 20px;
+    }
+
+    h1 {
+      margin-top: 10px;
+    }
+
+    .card {
+      background: #fff;
+      border-radius: 16px;
+      padding: 20px;
+      max-width: 360px;
+      margin: 20px auto;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+    }
+
+    .credits {
+      font-size: 18px;
+      margin-bottom: 10px;
+    }
+
+    button {
+      width: 100%;
+      padding: 14px;
+      margin: 10px 0;
+      border: none;
+      border-radius: 12px;
+      font-size: 16px;
+      cursor: pointer;
+      background: #ff8c42;
+      color: #fff;
+      transition: 0.2s;
+    }
+
+    button:hover {
+      opacity: 0.9;
+    }
+
+    .info {
+      font-size: 14px;
+      color: #666;
+      margin-top: 10px;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="container">
+    <h1>🎲 لعبة لودو</h1>
+
+    <div class="card">
+      <div class="credits">
+        💰 الرصيد: <span id="credits">0</span>
+      </div>
+
+      <button onclick="watchAd()">🎥 مشاهدة إعلان (2 = لعب)</button>
+
+      <button onclick="startGame()">🤖 اللعب مع البوتات</button>
+
+      <button onclick="startFriends()">👥 اللعب مع الأصدقاء</button>
+
+      <button onclick="searchMatch()">🔍 بحث عن مباراة</button>
+
+      <div class="info">
+        ⚠️ لا يمكن اللعب بدون رصيد<br>
+        الإعلانات تظهر فقط عند الضغط
+      </div>
+    </div>
+  </div>
+
+  <script>
+    let credits = parseInt(localStorage.getItem("credits") || "0");
+    let adsWatched = 0;
+
+    function updateCreditsUI() {
+      document.getElementById("credits").innerText = credits;
+    }
+
+    function watchAd() {
+      if (typeof show_10400359 === "function") {
+        show_10400359();
+        adsWatched++;
+
+        if (adsWatched >= 2) {
+          credits++;
+          adsWatched = 0;
+          localStorage.setItem("credits", credits);
+          alert("✅ تم شحن رصيد لعب واحد");
+          updateCreditsUI();
+        } else {
+          alert("📺 شاهد الإعلان الثاني لإكمال الشحن");
+        }
+      } else {
+        alert("❌ الإعلان غير جاهز، افتح اللعبة من داخل Telegram");
+      }
+    }
+
+    function canPlay() {
+      if (credits <= 0) {
+        alert("❗ لا يوجد رصيد. شاهد إعلانين أولًا");
+        return false;
+      }
+      credits--;
+      localStorage.setItem("credits", credits);
+      updateCreditsUI();
+      return true;
+    }
+
+    function startGame() {
+      if (!canPlay()) return;
+      alert("🤖 بدأت لعبة ضد البوتات");
+      // هنا لاحقًا نضيف منطق لعبة اللودو
+    }
+
+    function startFriends() {
+      if (!canPlay()) return;
+      alert("👥 تم إنشاء غرفة للأصدقاء");
+      // هنا لاحقًا نضيف نظام الغرف
+    }
+
+    function searchMatch() {
+      if (!canPlay()) return;
+      alert("🔍 جارٍ البحث عن مباراة...");
+      // هنا لاحقًا نضيف البحث + بوتات
+    }
+
+    window.onload = updateCreditsUI;
+  </script>
+</body>
+                                     </html>
